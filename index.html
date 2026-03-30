@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBoost AI - Boost Your Content Instantly with AI</title>
+    <meta name="description" content="Enhance videos, images, and graphics with SmartBoost AI. Get 4K upscaling, noise reduction, and more for social media and YouTube. Optimize your content for viral sharing and ad clicks.">
+    <meta name="keywords" content="AI tools, video enhancer, image upscaler, AI art, logo generator, bio writer, content creation, social media, YouTube, 4K video, noise reduction, glassmorphism, dark theme">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Basic Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #1a1a2e;
+            --dark-card-bg: rgba(25, 25, 40, 0.7); /* Slightly lighter for glassmorphism effect */
+            --neon-blue: #00bcd4; /* Brighter blue */
+            --neon-purple: #9c27b0; /* Deeper purple */
+            --text-color-light: #e0e0e0;
+            --text-color-dark: #cccccc;
+            --gradient-start: #00bcd4; /* Neon Blue */
+            --gradient-end: #9c27b0; /* Neon Purple */
+            --card-border: rgba(255, 255, 255, 0.1);
+            --hover-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-purple);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color-light);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        .main-header {
+            background-color: var(--dark-card-bg);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0; /* Remove extra padding for header container */
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            color: var(--text-color-light);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), var(--hover-shadow);
+        }
+
+        .secondary-btn {
+            background-color: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--neon-blue);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), 0 0 10px var(--neon-blue);
+        }
+
+        .card-btn {
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            color: var(--text-color-light);
+            padding: 10px 20px;
+            font-size: 0.9em;
+            width: 100%;
+        }
+
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2), var(--hover-shadow);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top left, rgba(0, 188, 212, 0.1), transparent 50%),
+                        radial-gradient(circle at bottom right, rgba(156, 39, 176, 0.1), transparent 50%),
+                        url('https://source.unsplash.com/random/1920x1080/?abstract,technology,neon,ai') no-repeat center center/cover;
+            position: relative;
+            padding: 80px 0; /* Add padding for mobile */
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 46, 0.7); /* Dark overlay */
+            z-index: 1;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--text-color-light);
+            text-shadow: 0 0 10px var(--neon-blue);
+            line-height: 1.2;
+        }
+
+        .hero-section .subtitle {
+            font-size: 1.2em;
+            color: var(--text-color-dark);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column; /* Stack buttons on mobile */
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        /* Trending Tools */
+        .trending-tools-section {
+            background-color: rgba(25, 25, 40, 0.5); /* Slightly different background */
+        }
+
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tool-item {
+            background-color: var(--dark-card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1 1 150px; /* Responsive item width */
+            max-width: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color-light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tool-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), var(--hover-shadow);
+        }
+
+        .tool-item i {
+            font-size: 2.5em;
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+
+        .tool-item h3 {
+            font-size: 1.1em;
+            color: var(--neon-blue);
+            text-shadow: 0 0 3px var(--neon-blue);
+        }
+
+
+        /* Popular Tools Cards */
+        .popular-tools-section {
+            background-color: var(--dark-bg);
+        }
+
+        .tool-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .tool-card {
+            background-color: var(--dark-card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 188, 212, 0.05), rgba(156, 39, 176, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+
+
+        .tool-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), var(--hover-shadow);
+            z-index: 1; /* Bring card to front on hover */
+        }
+
+        .tool-card > * {
+            position: relative;
+            z-index: 2; /* Ensure content is above pseudo-element */
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            color: var(--neon-purple);
+            margin-bottom: 20px;
+            text-shadow: 0 0 8px var(--neon-purple);
+        }
+
+        .tool-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .tool-card p {
+            font-size: 1em;
+            color: var(--text-color-dark);
+            margin-bottom: 25px;
+            flex-grow: 1; /* Allows paragraph to take up available space */
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-card-bg);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .main-footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-nav a {
+            color: var(--text-color-dark);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9em;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        /* Sub Page Specific Styling */
+        body.sub-page .page-content {
+            padding-top: 80px; /* Offset for sticky header */
+            min-height: calc(100vh - 100px); /* Adjust height for content below header and above footer */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        body.sub-page .page-content h2 {
+            margin-bottom: 30px;
+        }
+
+        body.sub-page .page-content p {
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            color: var(--text-color-light);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+        .contact-info p i {
+            margin-right: 10px;
+            color: var(--neon-purple);
+        }
+        .contact-info a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .blog-post-card {
+            text-align: left;
+        }
+        .blog-post-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        .blog-post-card p {
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            color: var(--text-color-dark);
+        }
+
+
+        /* Media Queries for Responsiveness */
+
+        /* Tablet and larger */
+        @media (min-width: 768px) {
+            .cta-buttons {
+                flex-direction: row; /* Buttons side-by-side */
+                gap: 25px;
+            }
+
+            .hero-section h1 {
+                font-size: 3.5em;
+            }
+
+            .hero-section .subtitle {
+                font-size: 1.4em;
+            }
+
+            .tool-list {
+                gap: 30px;
+            }
+
+            .tool-item {
+                flex: 1 1 180px; /* Adjust item width */
+                max-width: 200px;
+            }
+
+            .tool-cards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .main-footer .container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        /* Desktop and larger */
+        @media (min-width: 1024px) {
+            .hero-section h1 {
+                font-size: 4.5em;
+            }
+
+            .hero-section .subtitle {
+                font-size: 1.6em;
+            }
+
+            .tool-list {
+                gap: 40px;
+            }
+
+            .tool-item {
+                flex: 1 1 200px;
+                max-width: 220px;
+            }
+
+            .tool-cards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-brain"></i> SmartBoost AI
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <h1>Boost Your Content Instantly with AI</h1>
+                <p class="subtitle">Enhance videos, images, and graphics in one click</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn primary-btn" onclick="openToolPage('enhance-now')">Enhance Now</a>
+                    <a href="#" class="btn secondary-btn" onclick="openToolPage('try-free-tools')">Try Free Tools</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Tools Section -->
+        <section id="trending-tools" class="trending-tools-section">
+            <div class="container">
+                <h2>Trending AI Tools</h2>
+                <div class="tool-list">
+                    <div class="tool-item">
+                        <i class="fas fa-video"></i>
+                        <h3>AI Video Quality Enhancer</h3>
+                    </div>
+                    <div class="tool-item">
+                        <i class="fas fa-image"></i>
+                        <h3>AI Image HD Upscaler</h3>
+                    </div>
+                    <div class="tool-item">
+                        <i class="fas fa-th-large"></i>
+                        <h3>AI Thumbnail Maker</h3>
+                    </div>
+                    <div class="tool-item">
+                        <i class="fas fa-palette"></i>
+                        <h3>AI Logo Generator</h3>
+                    </div>
+                    <div class="tool-item">
+                        <i class="fas fa-pencil-alt"></i>
+                        <h3>AI Bio Writer</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Tools Cards Section -->
+        <section id="popular-tools" class="popular-tools-section">
+            <div class="container">
+                <h2>Explore Popular Tools</h2>
+                <div class="tool-cards-grid">
+                    <!-- Card 1: Video Enhancer -->
+                    <div class="tool-card">
+                        <div class="card-icon"><i class="fas fa-film"></i></div>
+                        <h3>Video Enhancer</h3>
+                        <p>Upscale to 4K, stabilize shaky footage, and reduce noise for cinematic results.</p>
+                        <a href="#" class="btn card-btn" onclick="openToolPage('video-enhancer')">Use Tool</a>
+                    </div>
+                    <!-- Card 2: Image Upscaler -->
+                    <div class="tool-card">
+                        <div class="card-icon"><i class="fas fa-mountain"></i></div>
+                        <h3>Image Upscaler</h3>
+                        <p>Transform low-res images into stunning HD quality with AI precision.</p>
+                        <a href="#" class="btn card-btn" onclick="openToolPage('image-upscaler')">Use Tool</a>
+                    </div>
+                    <!-- Card 3: Graphic Designer -->
+                    <div class="tool-card">
+                        <div class="card-icon"><i class="fas fa-magic"></i></div>
+                        <h3>AI Graphic Designer</h3>
+                        <p>Generate professional logos, banners, and social media graphics instantly.</p>
+                        <a href="#" class="btn card-btn" onclick="openToolPage('graphic-designer')">Use Tool</a>
+                    </div>
+                    <!-- Card 4: Text Content Creator -->
+                    <div class="tool-card">
+                        <div class="card-icon"><i class="fas fa-keyboard"></i></div>
+                        <h3>AI Content Writer</h3>
+                        <p>Craft compelling bios, captions, and blog outlines with smart AI.</p>
+                        <a href="#" class="btn card-btn" onclick="openToolPage('content-writer')">Use Tool</a>
+                    </div>
+                    <!-- Card 5: Old Photo Restorer -->
+                    <div class="tool-card">
+                        <div class="card-icon"><i class="fas fa-camera-retro"></i></div>
+                        <h3>Old Photo Restorer</h3>
+                        <p>Bring old, faded photos back to life with colorization and detail recovery.</p>
+                        <a href="#" class="btn card-btn" onclick="openToolPage('photo-restorer')">Use Tool</a>
+                    </div>
+                     <!-- Card 6: Audio Enhancer (Example of a new tool) -->
+                     <div class="tool-card">
+                        <div class="card-icon"><i class="fas fa-headphones-alt"></i></div>
+                        <h3>AI Audio Enhancer</h3>
+                        <p>Clean up audio, remove background noise, and improve clarity for podcasts.</p>
+                        <a href="#" class="btn card-btn" onclick="openToolPage('audio-enhancer')">Use Tool</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 SmartBoost AI. All rights reserved.</p>
+            <nav class="footer-nav">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="blog.html">Blog</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        let adOpened = false;
+
+        function openToolPage(toolIdentifier = 'default-tool') {
+          // Always open the ad link in a new tab first
+          if (!adOpened) {
+            window.open('https://omg10.com/4/10803428', '_blank');
+            adOpened = true; // Set to true after opening the ad for the first time
+          }
+
+          // Redirect the current tab to the tool result page
+          // You can customize the destination based on 'toolIdentifier' if needed in the future
+          // For now, it redirects all to a generic tool-result.html as per the prompt.
+          window.location.href = "tool-result.html";
+        }
+    </script>
+</body>
+  </html>
